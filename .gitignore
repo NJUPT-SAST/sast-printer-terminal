@@ -1,0 +1,23 @@
+# Reference firmware package. The project's own HAL and CMSIS are tracked.
+/Drivers/
+
+# Local IDE settings and build directories.
+/.idea/
+/sast_printer_screen_prj/.idea/
+/sast_printer_screen_prj/Build/
+/sast_printer_screen_prj/build/
+/sast_printer_screen_prj/Debug/
+/sast_printer_screen_prj/Release/
+/sast_printer_screen_prj/cmake-build-*/
+/sast_printer_screen_prj/MDK-ARM/sast_printer_screen_prj/
+
+# Keil per-user settings and compiler output.
+*.uvguix.*
+*.lst
+*.o
+*.obj
+*.map
+*.axf
+*.elf
+*.hex
+*.bin
