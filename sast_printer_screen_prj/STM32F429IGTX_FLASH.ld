@@ -43,11 +43,15 @@ _Min_Heap_Size = 0x200; /* required amount of heap */
 _Min_Stack_Size = 0x400; /* required amount of stack */
 
 /* Memories definition */
+PROVIDE(__ota_flash_origin = 0x08000000);
+PROVIDE(__ota_flash_length = 896K);
+
 MEMORY
 {
   CCMRAM    (xrw)    : ORIGIN = 0x10000000,   LENGTH = 64K
   RAM    (xrw)    : ORIGIN = 0x20000000,   LENGTH = 192K
-  FLASH    (rx)    : ORIGIN = 0x8000000,   LENGTH = 1024K
+  /* The final 128 KiB are reserved for touch calibration records. */
+  FLASH    (rx)    : ORIGIN = __ota_flash_origin, LENGTH = __ota_flash_length
 }
 
 /* Sections */
@@ -169,6 +173,14 @@ SECTIONS
     . = ALIGN(4);
     _eccmram = .;       /* create a global symbol at ccmram end */
   } >CCMRAM AT> FLASH
+
+  /* LVGL renders into CPU-only CCM. Every pixel is written before upload. */
+  .lvgl_draw (NOLOAD) :
+  {
+    . = ALIGN(4);
+    *(.bss.lvgl_draw)
+    . = ALIGN(4);
+  } >CCMRAM
 
   /* Uninitialized data section into "RAM" Ram type memory */
   . = ALIGN(4);

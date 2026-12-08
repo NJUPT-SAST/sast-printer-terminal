@@ -1,0 +1,4 @@
+
+__ota_flash_origin = @OTA_FLASH_ORIGIN@;
+__ota_flash_length = @OTA_FLASH_LENGTH@;
+INCLUDE "@OTA_BASE_LINKER_SCRIPT@"

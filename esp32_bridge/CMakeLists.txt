@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.16)
+set(PROJECT_VER "1" CACHE STRING "Monotonically increasing firmware release number")
+if(BRIDGE_USB_FIXTURE AND NOT DEFINED SDKCONFIG_DEFAULTS)
+    set(SDKCONFIG_DEFAULTS "sdkconfig.defaults;sdkconfig.usb.defaults")
+endif()
+include($ENV{IDF_PATH}/tools/cmake/project.cmake)
+project(sast_esp32_bridge)

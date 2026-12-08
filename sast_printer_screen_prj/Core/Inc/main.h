@@ -57,6 +57,8 @@ void Error_Handler(void);
 /* USER CODE END EFP */
 
 /* Private defines -----------------------------------------------------------*/
+#define FLASH_CS_Pin GPIO_PIN_6
+#define FLASH_CS_GPIO_Port GPIOF
 #define BOARD_CTRL_PA1_Pin GPIO_PIN_1
 #define BOARD_CTRL_PA1_GPIO_Port GPIOA
 #define LCD_CTRL_PA2_Pin GPIO_PIN_2
@@ -77,10 +79,10 @@ void Error_Handler(void);
 #define BOARD_CTRL_PH11_GPIO_Port GPIOH
 #define BOARD_CTRL_PH12_Pin GPIO_PIN_12
 #define BOARD_CTRL_PH12_GPIO_Port GPIOH
-#define BOARD_CTRL_PB13_Pin GPIO_PIN_13
-#define BOARD_CTRL_PB13_GPIO_Port GPIOB
-#define BOARD_CTRL_PB14_Pin GPIO_PIN_14
-#define BOARD_CTRL_PB14_GPIO_Port GPIOB
+#define ESP_SOFT_TX_Pin GPIO_PIN_13
+#define ESP_SOFT_TX_GPIO_Port GPIOB
+#define ESP_SOFT_RX_Pin GPIO_PIN_14
+#define ESP_SOFT_RX_GPIO_Port GPIOB
 #define BOARD_CTRL_PB15_Pin GPIO_PIN_15
 #define BOARD_CTRL_PB15_GPIO_Port GPIOB
 #define BOARD_CTRL_PG2_Pin GPIO_PIN_2

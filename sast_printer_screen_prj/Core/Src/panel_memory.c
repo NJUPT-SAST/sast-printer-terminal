@@ -15,20 +15,25 @@ static bool SendCommand(uint32_t mode, uint32_t refresh_cycles, uint32_t mode_re
     return HAL_SDRAM_SendCommand(&hsdram1, &command, SDRAM_COMMAND_TIMEOUT_MS) == HAL_OK;
 }
 
-static bool CheckFramebuffer(uint16_t seed)
+static bool CheckFramebuffers(uint16_t seed)
 {
     const uint32_t words = PANEL_FRAME_STRIDE * PANEL_FRAME_ROWS;
-    volatile uint16_t *const frame = PANEL_FRAMEBUFFER;
+    volatile uint16_t *const first = PANEL_FRAMEBUFFER;
+    volatile uint16_t *const second = PANEL_FRAMEBUFFER_BACK;
 
-    /* Mix the upper address bits in so the test can catch aliased SDRAM rows. */
+    /* Complement the patterns so aliases between the two buffers also fail. */
     for (uint32_t i = 0; i < words; ++i)
     {
-        frame[i] = (uint16_t)(seed ^ i ^ (i >> 16));
+        const uint16_t pattern = (uint16_t)(seed ^ i ^ (i >> 16));
+        first[i] = pattern;
+        second[i] = (uint16_t)~pattern;
     }
     __DSB();
     for (uint32_t i = 0; i < words; ++i)
     {
-        if (frame[i] != (uint16_t)(seed ^ i ^ (i >> 16)))
+        const uint16_t pattern = (uint16_t)(seed ^ i ^ (i >> 16));
+        const uint16_t complement = (uint16_t)~pattern;
+        if (first[i] != pattern || second[i] != complement)
         {
             return false;
         }
@@ -51,6 +56,6 @@ bool PanelMemory_Init(void)
         && SendCommand(FMC_SDRAM_CMD_LOAD_MODE, 1,
                        MODE_BURST_LENGTH_2 | MODE_CAS_3 | MODE_WRITE_SINGLE)
         && HAL_SDRAM_ProgramRefreshRate(&hsdram1, SDRAM_REFRESH_COUNT) == HAL_OK
-        && CheckFramebuffer(0x55aau)
-        && CheckFramebuffer(0xaa55u);
+        && CheckFramebuffers(0x55aau)
+        && CheckFramebuffers(0xaa55u);
 }

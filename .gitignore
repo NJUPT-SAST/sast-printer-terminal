@@ -1,5 +1,7 @@
 # Reference firmware package. The project's own HAL and CMSIS are tracked.
 /Drivers/
+/datasheet/SAST Cloud Printer.html
+/datasheet/SAST Cloud Printer_files/
 
 # Local IDE settings and build directories.
 /.idea/
@@ -12,6 +14,7 @@
 /sast_printer_screen_prj/MDK-ARM/sast_printer_screen_prj/
 
 # Keil per-user settings and compiler output.
+*.uvoptx
 *.uvguix.*
 *.lst
 *.o
@@ -21,3 +24,13 @@
 *.elf
 *.hex
 *.bin
+*.ota
+
+# Local credentials and tooling caches.
+local_config.h
+local_ota_config.h
+local_stm32_ota_config.h
+*.pem
+*.key
+__pycache__/
+*.pyc

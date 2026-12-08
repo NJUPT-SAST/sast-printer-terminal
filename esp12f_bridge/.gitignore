@@ -1,0 +1,6 @@
+/.venv/
+/.platformio/
+/.pio/
+/build/
+/include/local_config.h
+/tests/__pycache__/

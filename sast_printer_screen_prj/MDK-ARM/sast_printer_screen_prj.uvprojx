@@ -10,14 +10,15 @@
       <TargetName>sast_printer_screen_prj</TargetName>
       <ToolsetNumber>0x4</ToolsetNumber>
       <ToolsetName>ARM-ADS</ToolsetName>
-      <uAC6>0</uAC6>
+      <pCCUsed>6220000::V6.22::ARMCLANG</pCCUsed>
+      <uAC6>1</uAC6>
       <TargetOption>
         <TargetCommonOption>
           <Device>STM32F429IGTx</Device>
           <Vendor>STMicroelectronics</Vendor>
           <PackID>Keil.STM32F4xx_DFP.3.1.1</PackID>
           <PackURL>https://www.keil.com/pack/</PackURL>
-          <Cpu>IRAM(0x20000000-0x2002FFFF) IRAM2(0x10000000-0x1000FFFF) IROM(0x8000000-0x80FFFFF) CLOCK(25000000) FPU2 CPUTYPE("Cortex-M4") TZ</Cpu>
+          <Cpu>IRAM(0x20000000-0x2002FFFF) IRAM2(0x10000000-0x1000FFFF) IROM(0x8000000-0x80DFFFF) CLOCK(25000000) FPU2 CPUTYPE("Cortex-M4") TZ</Cpu>
           <FlashUtilSpec></FlashUtilSpec>
           <StartupFile></StartupFile>
           <FlashDriverDll></FlashDriverDll>
@@ -251,7 +252,7 @@
               <IROM>
                 <Type>1</Type>
                 <StartAddress>0x8000000</StartAddress>
-                <Size>0x100000</Size>
+                <Size>0xe0000</Size>
               </IROM>
               <XRAM>
                 <Type>0</Type>
@@ -276,7 +277,7 @@
               <OCR_RVCT4>
                 <Type>1</Type>
                 <StartAddress>0x8000000</StartAddress>
-                <Size>0x100000</Size>
+                <Size>0xe0000</Size>
               </OCR_RVCT4>
               <OCR_RVCT5>
                 <Type>1</Type>
@@ -337,9 +338,9 @@
             <v6Rtti>0</v6Rtti>
             <VariousControls>
               <MiscControls></MiscControls>
-              <Define>USE_HAL_DRIVER,STM32F429xx</Define>
+              <Define>USE_HAL_DRIVER,STM32F429xx,LV_CONF_INCLUDE_SIMPLE</Define>
               <Undefine></Undefine>
-              <IncludePath>../Core/Inc;../Drivers/STM32F4xx_HAL_Driver/Inc;../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy;../Drivers/CMSIS/Device/ST/STM32F4xx/Include;../Drivers/CMSIS/Include</IncludePath>
+              <IncludePath>../Core/Inc;../Drivers/STM32F4xx_HAL_Driver/Inc;../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy;../Drivers/CMSIS/Device/ST/STM32F4xx/Include;../Drivers/CMSIS/Include;../ThirdParty/lvgl</IncludePath>
             </VariousControls>
           </Cads>
           <Aads>
@@ -352,7 +353,7 @@
             <NoWarn>0</NoWarn>
             <uSurpInc>0</uSurpInc>
             <useXO>0</useXO>
-            <ClangAsOpt>1</ClangAsOpt>
+            <ClangAsOpt>4</ClangAsOpt>
             <VariousControls>
               <MiscControls></MiscControls>
               <Define></Define>
@@ -361,7 +362,7 @@
             </VariousControls>
           </Aads>
           <LDads>
-            <umfTarg>1</umfTarg>
+            <umfTarg>0</umfTarg>
             <Ropi>0</Ropi>
             <Rwpi>0</Rwpi>
             <noStLib>0</noStLib>
@@ -370,7 +371,7 @@
             <TextAddressRange></TextAddressRange>
             <DataAddressRange></DataAddressRange>
             <pXoBase></pXoBase>
-            <ScatterFile></ScatterFile>
+            <ScatterFile>./sast_printer_screen_prj.sct</ScatterFile>
             <IncludeLibs></IncludeLibs>
             <IncludeLibsPath></IncludeLibsPath>
             <Misc></Misc>
@@ -419,6 +420,11 @@
               <FilePath>../Core/Src/usart.c</FilePath>
             </File>
             <File>
+              <FileName>spi.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../Core/Src/spi.c</FilePath>
+            </File>
+            <File>
               <FileName>stm32f4xx_it.c</FileName>
               <FileType>1</FileType>
               <FilePath>../Core/Src/stm32f4xx_it.c</FilePath>
@@ -437,6 +443,71 @@
               <FileName>display_diagnostics.c</FileName>
               <FileType>1</FileType>
               <FilePath>../Core/Src/display_diagnostics.c</FilePath>
+            </File>
+            <File>
+              <FileName>printer_font_36.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../Core/Src/fonts/printer_font_36.c</FilePath>
+            </File>
+            <File>
+              <FileName>printer_font_24.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../Core/Src/fonts/printer_font_24.c</FilePath>
+            </File>
+            <File>
+              <FileName>printer_font_18.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../Core/Src/fonts/printer_font_18.c</FilePath>
+            </File>
+            <File>
+              <FileName>printer_font_14.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../Core/Src/fonts/printer_font_14.c</FilePath>
+            </File>
+            <File>
+              <FileName>printer_ui_mock.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../Core/Src/printer_ui_mock.c</FilePath>
+            </File>
+            <File>
+              <FileName>printer_ui.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../Core/Src/printer_ui.c</FilePath>
+            </File>
+            <File>
+              <FileName>printer_art.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../Core/Src/printer_art.c</FilePath>
+            </File>
+            <File>
+              <FileName>printer_link.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../Core/Src/printer_link.c</FilePath>
+            </File>
+            <File>
+              <FileName>esp_uart.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../Core/Src/esp_uart.c</FilePath>
+            </File>
+            <File>
+              <FileName>soft_uart.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../Core/Src/soft_uart.c</FilePath>
+            </File>
+            <File>
+              <FileName>printer_fonts.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../Core/Src/printer_fonts.c</FilePath>
+            </File>
+            <File>
+              <FileName>display_scanout.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../Core/Src/display_scanout.c</FilePath>
+            </File>
+            <File>
+              <FileName>lvgl_port.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../Core/Src/lvgl_port.c</FilePath>
             </File>
             <File>
               <FileName>panel.c</FileName>
@@ -459,9 +530,19 @@
               <FilePath>../Core/Src/touch_calibration.c</FilePath>
             </File>
             <File>
+              <FileName>touch_calibration_store.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../Core/Src/touch_calibration_store.c</FilePath>
+            </File>
+            <File>
               <FileName>xpt2046.c</FileName>
               <FileType>1</FileType>
               <FilePath>../Core/Src/xpt2046.c</FilePath>
+            </File>
+            <File>
+              <FileName>w25q32.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../Core/Src/w25q32.c</FilePath>
             </File>
           </Files>
         </Group>
@@ -583,6 +664,11 @@
               <FileType>1</FileType>
               <FilePath>../Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_uart.c</FilePath>
             </File>
+            <File>
+              <FileName>stm32f4xx_hal_spi.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>
@@ -592,6 +678,636 @@
               <FileName>system_stm32f4xx.c</FileName>
               <FileType>1</FileType>
               <FilePath>../Core/Src/system_stm32f4xx.c</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>LVGL 9.5.0</GroupName>
+          <Files>
+            <File>
+              <FileName>lv_group.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/core/lv_group.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_obj_class.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/core/lv_obj_class.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_obj_draw.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/core/lv_obj_draw.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_obj_event.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/core/lv_obj_event.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_obj_id_builtin.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/core/lv_obj_id_builtin.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_obj_pos.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/core/lv_obj_pos.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_obj_property.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/core/lv_obj_property.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_obj_scroll.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/core/lv_obj_scroll.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_obj_style_gen.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/core/lv_obj_style_gen.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_obj_style.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/core/lv_obj_style.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_obj_tree.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/core/lv_obj_tree.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_obj.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/core/lv_obj.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_observer.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/core/lv_observer.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_refr.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/core/lv_refr.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_display.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/display/lv_display.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_draw_3d.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/draw/lv_draw_3d.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_draw_arc.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/draw/lv_draw_arc.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_draw_blur.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/draw/lv_draw_blur.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_draw_buf_convert.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/draw/convert/lv_draw_buf_convert.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_draw_buf.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/draw/lv_draw_buf.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_draw_image.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/draw/lv_draw_image.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_draw_label.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/draw/lv_draw_label.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_draw_line.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/draw/lv_draw_line.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_draw_mask.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/draw/lv_draw_mask.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_draw_rect.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/draw/lv_draw_rect.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_draw_triangle.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/draw/lv_draw_triangle.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_draw_vector.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/draw/lv_draw_vector.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_draw.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/draw/lv_draw.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_image_decoder.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/draw/lv_image_decoder.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_draw_sw_blend_to_a8.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/draw/sw/blend/lv_draw_sw_blend_to_a8.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_draw_sw_blend_to_al88.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/draw/sw/blend/lv_draw_sw_blend_to_al88.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_draw_sw_blend_to_argb8888_premultiplied.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/draw/sw/blend/lv_draw_sw_blend_to_argb8888_premultiplied.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_draw_sw_blend_to_argb8888.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/draw/sw/blend/lv_draw_sw_blend_to_argb8888.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_draw_sw_blend_to_i1.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/draw/sw/blend/lv_draw_sw_blend_to_i1.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_draw_sw_blend_to_l8.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/draw/sw/blend/lv_draw_sw_blend_to_l8.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_draw_sw_blend_to_rgb565_swapped.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/draw/sw/blend/lv_draw_sw_blend_to_rgb565_swapped.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_draw_sw_blend_to_rgb565.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/draw/sw/blend/lv_draw_sw_blend_to_rgb565.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_draw_sw_blend_to_rgb888.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/draw/sw/blend/lv_draw_sw_blend_to_rgb888.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_draw_sw_blend.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/draw/sw/blend/lv_draw_sw_blend.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_draw_sw_blend_neon_to_rgb565.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/draw/sw/blend/neon/lv_draw_sw_blend_neon_to_rgb565.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_draw_sw_blend_neon_to_rgb888.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/draw/sw/blend/neon/lv_draw_sw_blend_neon_to_rgb888.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_draw_sw_blend_riscv_v_to_rgb888.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/draw/sw/blend/riscv_v/lv_draw_sw_blend_riscv_v_to_rgb888.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_draw_sw_arc.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/draw/sw/lv_draw_sw_arc.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_draw_sw_blur.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/draw/sw/lv_draw_sw_blur.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_draw_sw_border.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/draw/sw/lv_draw_sw_border.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_draw_sw_box_shadow.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/draw/sw/lv_draw_sw_box_shadow.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_draw_sw_fill.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/draw/sw/lv_draw_sw_fill.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_draw_sw_grad.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/draw/sw/lv_draw_sw_grad.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_draw_sw_img.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/draw/sw/lv_draw_sw_img.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_draw_sw_letter.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/draw/sw/lv_draw_sw_letter.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_draw_sw_line.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/draw/sw/lv_draw_sw_line.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_draw_sw_mask_rect.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/draw/sw/lv_draw_sw_mask_rect.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_draw_sw_mask.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/draw/sw/lv_draw_sw_mask.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_draw_sw_transform.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/draw/sw/lv_draw_sw_transform.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_draw_sw_triangle.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/draw/sw/lv_draw_sw_triangle.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_draw_sw_utils.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/draw/sw/lv_draw_sw_utils.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_draw_sw_vector.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/draw/sw/lv_draw_sw_vector.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_draw_sw.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/draw/sw/lv_draw_sw.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_font_fmt_txt.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/font/fmt_txt/lv_font_fmt_txt.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_font_montserrat_14.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/font/lv_font_montserrat_14.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_font_montserrat_16.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/font/lv_font_montserrat_16.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_font_montserrat_18.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/font/lv_font_montserrat_18.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_textarea.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/widgets/textarea/lv_textarea.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_keyboard.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/widgets/keyboard/lv_keyboard.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_buttonmatrix.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/widgets/buttonmatrix/lv_buttonmatrix.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_font_montserrat_24.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/font/lv_font_montserrat_24.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_font.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/font/lv_font.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_gridnav.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/indev/lv_gridnav.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_indev_gesture.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/indev/lv_indev_gesture.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_indev_scroll.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/indev/lv_indev_scroll.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_indev.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/indev/lv_indev.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_flex.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/layouts/flex/lv_flex.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_grid.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/layouts/grid/lv_grid.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_layout.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/layouts/lv_layout.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_bin_decoder.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/libs/bin_decoder/lv_bin_decoder.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_init.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/lv_init.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_cache_lru_ll.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/misc/cache/class/lv_cache_lru_ll.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_cache_lru_rb.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/misc/cache/class/lv_cache_lru_rb.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_cache_sc_da.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/misc/cache/class/lv_cache_sc_da.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_image_cache.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/misc/cache/instance/lv_image_cache.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_image_header_cache.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/misc/cache/instance/lv_image_header_cache.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_cache_entry.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/misc/cache/lv_cache_entry.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_cache.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/misc/cache/lv_cache.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_anim_timeline.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/misc/lv_anim_timeline.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_anim.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/misc/lv_anim.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_area.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/misc/lv_area.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_array.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/misc/lv_array.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_async.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/misc/lv_async.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_bidi.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/misc/lv_bidi.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_circle_buf.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/misc/lv_circle_buf.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_color_op.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/misc/lv_color_op.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_color.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/misc/lv_color.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_event.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/misc/lv_event.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_fs.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/misc/lv_fs.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_grad.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/misc/lv_grad.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_iter.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/misc/lv_iter.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_ll.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/misc/lv_ll.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_log.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/misc/lv_log.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_lru.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/misc/lv_lru.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_math.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/misc/lv_math.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_matrix.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/misc/lv_matrix.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_palette.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/misc/lv_palette.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_pending.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/misc/lv_pending.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_profiler_builtin_posix.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/misc/lv_profiler_builtin_posix.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_profiler_builtin.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/misc/lv_profiler_builtin.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_rb.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/misc/lv_rb.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_style_gen.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/misc/lv_style_gen.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_style.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/misc/lv_style.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_templ.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/misc/lv_templ.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_text_ap.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/misc/lv_text_ap.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_text.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/misc/lv_text.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_timer.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/misc/lv_timer.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_tree.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/misc/lv_tree.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_utils.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/misc/lv_utils.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_os_none.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/osal/lv_os_none.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_os.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/osal/lv_os.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_mem_core_builtin.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/stdlib/builtin/lv_mem_core_builtin.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_sprintf_builtin.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/stdlib/builtin/lv_sprintf_builtin.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_string_builtin.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/stdlib/builtin/lv_string_builtin.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_tlsf.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/stdlib/builtin/lv_tlsf.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_mem.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/stdlib/lv_mem.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_theme.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/themes/lv_theme.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_tick.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/tick/lv_tick.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_button.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/widgets/button/lv_button.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_label.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../ThirdParty/lvgl/src/widgets/label/lv_label.c</FilePath>
             </File>
           </Files>
         </Group>

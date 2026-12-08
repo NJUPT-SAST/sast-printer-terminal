@@ -56,6 +56,9 @@ void MX_GPIO_Init(void)
   __HAL_RCC_GPIOD_CLK_ENABLE();
 
   /*Configure GPIO pin Output Level */
+  HAL_GPIO_WritePin(FLASH_CS_GPIO_Port, FLASH_CS_Pin, GPIO_PIN_SET);
+
+  /*Configure GPIO pin Output Level */
   HAL_GPIO_WritePin(GPIOA, BOARD_CTRL_PA1_Pin|BOARD_CTRL_PA4_Pin|BOARD_CTRL_PA5_Pin|BOARD_CTRL_PA6_Pin
                           |BOARD_CTRL_PA7_Pin, GPIO_PIN_RESET);
 
@@ -69,8 +72,8 @@ void MX_GPIO_Init(void)
   HAL_GPIO_WritePin(GPIOH, BOARD_CTRL_PH10_Pin|BOARD_CTRL_PH11_Pin|BOARD_CTRL_PH12_Pin|TOUCH_CS_Pin, GPIO_PIN_SET);
 
   /*Configure GPIO pin Output Level */
-  HAL_GPIO_WritePin(GPIOB, BOARD_CTRL_PB13_Pin|BOARD_CTRL_PB14_Pin|BOARD_CTRL_PB15_Pin|LCD_CMD_MOSI_Pin
-                          |LCD_CMD_DC_Pin, GPIO_PIN_RESET);
+  HAL_GPIO_WritePin(GPIOB, BOARD_CTRL_PB15_Pin|LCD_CMD_MOSI_Pin|LCD_CMD_DC_Pin, GPIO_PIN_RESET);
+  HAL_GPIO_WritePin(ESP_SOFT_TX_GPIO_Port, ESP_SOFT_TX_Pin, GPIO_PIN_SET);
 
   /*Configure GPIO pin Output Level */
   HAL_GPIO_WritePin(BOARD_CTRL_PG2_GPIO_Port, BOARD_CTRL_PG2_Pin, GPIO_PIN_RESET);
@@ -86,6 +89,13 @@ void MX_GPIO_Init(void)
 
   /*Configure GPIO pin Output Level */
   HAL_GPIO_WritePin(GPIOB, LCD_CMD_CLK_Pin|LCD_RST_Pin, GPIO_PIN_SET);
+
+  /*Configure GPIO pin : FLASH_CS_Pin */
+  GPIO_InitStruct.Pin = FLASH_CS_Pin;
+  GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
+  GPIO_InitStruct.Pull = GPIO_PULLUP;
+  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_MEDIUM;
+  HAL_GPIO_Init(FLASH_CS_GPIO_Port, &GPIO_InitStruct);
 
   /*Configure GPIO pin : BOARD_CTRL_PA1_Pin */
   GPIO_InitStruct.Pin = BOARD_CTRL_PA1_Pin;
@@ -117,14 +127,25 @@ void MX_GPIO_Init(void)
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
   HAL_GPIO_Init(GPIOH, &GPIO_InitStruct);
 
-  /*Configure GPIO pins : BOARD_CTRL_PB13_Pin BOARD_CTRL_PB14_Pin BOARD_CTRL_PB15_Pin LCD_CMD_MOSI_Pin
+  /*Configure GPIO pins : BOARD_CTRL_PB15_Pin LCD_CMD_MOSI_Pin
                            LCD_CMD_CLK_Pin LCD_CMD_DC_Pin LCD_RST_Pin */
-  GPIO_InitStruct.Pin = BOARD_CTRL_PB13_Pin|BOARD_CTRL_PB14_Pin|BOARD_CTRL_PB15_Pin|LCD_CMD_MOSI_Pin
+  GPIO_InitStruct.Pin = BOARD_CTRL_PB15_Pin|LCD_CMD_MOSI_Pin
                           |LCD_CMD_CLK_Pin|LCD_CMD_DC_Pin|LCD_RST_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
   GPIO_InitStruct.Pull = GPIO_PULLUP;
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_VERY_HIGH;
   HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);
+
+  GPIO_InitStruct.Pin = ESP_SOFT_TX_Pin;
+  GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
+  GPIO_InitStruct.Pull = GPIO_NOPULL;
+  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_MEDIUM;
+  HAL_GPIO_Init(ESP_SOFT_TX_GPIO_Port, &GPIO_InitStruct);
+
+  GPIO_InitStruct.Pin = ESP_SOFT_RX_Pin;
+  GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
+  GPIO_InitStruct.Pull = GPIO_PULLUP;
+  HAL_GPIO_Init(ESP_SOFT_RX_GPIO_Port, &GPIO_InitStruct);
 
   /*Configure GPIO pin : BOARD_CTRL_PG2_Pin */
   GPIO_InitStruct.Pin = BOARD_CTRL_PG2_Pin;

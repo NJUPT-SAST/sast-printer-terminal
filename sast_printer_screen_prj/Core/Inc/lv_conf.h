@@ -1,0 +1,67 @@
+#ifndef LV_CONF_H
+#define LV_CONF_H
+
+#define LV_COLOR_DEPTH 16
+#define LV_USE_OS LV_OS_NONE
+#define LV_DEF_REFR_PERIOD 20
+#define LV_USE_STDLIB_MALLOC LV_STDLIB_BUILTIN
+#define LV_MEM_SIZE (64 * 1024U)
+#define LV_MEM_POOL_EXPAND_SIZE 0
+
+#define LV_DRAW_BUF_ALIGN 4
+#define LV_ATTRIBUTE_MEM_ALIGN __attribute__((aligned(LV_DRAW_BUF_ALIGN)))
+#define LV_USE_DRAW_SW 1
+#define LV_USE_DRAW_DMA2D 0
+#define LV_USE_ST_LTDC 0
+
+#define LV_FONT_MONTSERRAT_14 1
+#define LV_FONT_MONTSERRAT_16 1
+#define LV_FONT_MONTSERRAT_18 1
+#define LV_FONT_MONTSERRAT_24 1
+#define LV_FONT_DEFAULT &lv_font_montserrat_14
+#define LV_USE_BUTTON 1
+#define LV_USE_LABEL 1
+#define LV_USE_ANIMIMG 0
+#define LV_USE_ARC 0
+#define LV_USE_ARCLABEL 0
+#define LV_USE_BAR 0
+#define LV_USE_BUTTONMATRIX 1
+#define LV_USE_CALENDAR 0
+#define LV_USE_CANVAS 0
+#define LV_USE_CHART 0
+#define LV_USE_CHECKBOX 0
+#define LV_USE_DROPDOWN 0
+#define LV_USE_IMAGE 0
+#define LV_USE_IMAGEBUTTON 0
+#define LV_USE_KEYBOARD 1
+#define LV_USE_LED 0
+#define LV_USE_LINE 0
+#define LV_USE_LIST 0
+#define LV_USE_MENU 0
+#define LV_USE_MSGBOX 0
+#define LV_USE_ROLLER 0
+#define LV_USE_SCALE 0
+#define LV_USE_SLIDER 0
+#define LV_USE_SPAN 0
+#define LV_USE_SPINBOX 0
+#define LV_USE_SPINNER 0
+#define LV_USE_SWITCH 0
+#define LV_USE_TABLE 0
+#define LV_USE_TABVIEW 0
+#define LV_USE_TEXTAREA 1
+#define LV_USE_TILEVIEW 0
+#define LV_USE_WIN 0
+#define LV_USE_THEME_DEFAULT 0
+#define LV_USE_THEME_SIMPLE 0
+#define LV_USE_THEME_MONO 0
+#define LV_USE_FLEX 0
+#define LV_USE_GRID 0
+#define LV_USE_OBSERVER 0
+
+#define LV_USE_LOG 1
+#define LV_LOG_LEVEL LV_LOG_LEVEL_WARN
+#define LV_LOG_PRINTF 0
+#define LV_ASSERT_HANDLER_INCLUDE "main.h"
+#define LV_ASSERT_HANDLER Error_Handler();
+
+#endif

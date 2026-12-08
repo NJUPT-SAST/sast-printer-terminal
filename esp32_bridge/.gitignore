@@ -1,0 +1,6 @@
+/build*/
+/sdkconfig
+/sdkconfig.old
+/main/local_config.h
+/main/local_ota_config.h
+/main/local_stm32_ota_config.h

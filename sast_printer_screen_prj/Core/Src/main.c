@@ -21,10 +21,18 @@
 #include "usart.h"
 #include "gpio.h"
 #include "fmc.h"
+#include "spi.h"
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 #include "display_diagnostics.h"
+#include "esp_uart.h"
+#include "printer_ui.h"
+#include "w25q32.h"
+#ifdef STM32_OTA
+#include "stm32_ota.h"
+#endif
+#include <stdio.h>
 
 /* USER CODE END Includes */
 
@@ -57,6 +65,49 @@ void SystemClock_Config(void);
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
+#if defined(STM32_OTA_LAB_CONSOLE) && defined(STM32_OTA)
+static void PollOtaConsole(void)
+{
+  static const char command[] = "ota\n";
+  static unsigned length;
+  if (__HAL_UART_GET_FLAG(&huart3, UART_FLAG_RXNE) == RESET) {
+    return;
+  }
+  const unsigned ch = huart3.Instance->DR & 0xFFu;
+  if (ch == '\r') {
+    return;
+  }
+  if (length < sizeof(command) - 1u && ch == (unsigned)command[length]) {
+    if (++length == sizeof(command) - 1u) {
+      DebugUart_Write(Stm32Ota_Start() ? "[OTA] Check requested\r\n" : "[OTA] Check unavailable\r\n");
+    }
+  } else {
+    length = sizeof(command);
+  }
+  if (ch == '\n') {
+    length = 0;
+  }
+}
+#endif
+static void ReportExternalFlash(void)
+{
+  W25Q32_Info info;
+  W25Q32_Result result = W25Q32_Probe(&info);
+  uint8_t sample[16];
+  if (result == W25Q32_OK)
+  {
+    result = W25Q32_Read(W25Q32_CAPACITY_BYTES - sizeof(sample), sample, sizeof(sample));
+  }
+
+  char message[140];
+  snprintf(message, sizeof(message),
+           "[EXTFLASH] SPI5 JEDEC=%02X %02X %02X SR=%02X/%02X/%02X SFDP=%02X%02X%02X%02X result=%u\r\n",
+           (unsigned)info.jedec_id[0], (unsigned)info.jedec_id[1], (unsigned)info.jedec_id[2],
+           (unsigned)info.status[0], (unsigned)info.status[1], (unsigned)info.status[2],
+           (unsigned)info.sfdp_signature[0], (unsigned)info.sfdp_signature[1],
+           (unsigned)info.sfdp_signature[2], (unsigned)info.sfdp_signature[3], (unsigned)result);
+  DebugUart_Write(message);
+}
 
 /* USER CODE END 0 */
 
@@ -91,10 +142,19 @@ int main(void)
   MX_GPIO_Init();
   MX_USART3_UART_Init();
   MX_FMC_Init();
+  MX_SPI5_Init();
   /* USER CODE BEGIN 2 */
+  EspUart_Init();
+  PrinterUi_UseLiveBridge();
+  ReportExternalFlash();
   DisplayDiagnostics_Init();
-  DebugUart_Write("[BOOT] Display diagnostics ready\r\n");
-  uint32_t last_uart_test = HAL_GetTick() - 1000U;
+#ifdef STM32_OTA
+  Stm32Ota_ConfirmBoot();
+  char ota_log[48];
+  (void)snprintf(ota_log, sizeof(ota_log), "[OTA] Running STM32 release %lu\r\n", (unsigned long)STM32_OTA_VERSION);
+  DebugUart_Write(ota_log);
+#endif
+  DebugUart_Write("[BOOT] LVGL ready\r\n");
 
   /* USER CODE END 2 */
 
@@ -105,13 +165,11 @@ int main(void)
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
+    EspUart_Poll();
+#if defined(STM32_OTA_LAB_CONSOLE) && defined(STM32_OTA)
+    PollOtaConsole();
+#endif
     DisplayDiagnostics_Poll();
-    const uint32_t now = HAL_GetTick();
-    if (now - last_uart_test >= 1000U)
-    {
-      last_uart_test = now;
-      DebugUart_Write("[USART3] TX test PB10 115200\r\n");
-    }
     HAL_Delay(1);
   }
   /* USER CODE END 3 */

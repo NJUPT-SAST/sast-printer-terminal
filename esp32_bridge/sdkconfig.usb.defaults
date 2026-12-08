@@ -1,0 +1,2 @@
+# UART0 is exclusively for COBS frames after the ROM and bootloader finish.
+CONFIG_ESP_CONSOLE_NONE=y

@@ -170,6 +170,14 @@ SECTIONS
     _eccmram = .;       /* create a global symbol at ccmram end */
   } >CCMRAM AT> RAM
 
+  /* LVGL renders into CPU-only CCM. Every pixel is written before upload. */
+  .lvgl_draw (NOLOAD) :
+  {
+    . = ALIGN(4);
+    *(.bss.lvgl_draw)
+    . = ALIGN(4);
+  } >CCMRAM
+
   /* Uninitialized data section into "RAM" Ram type memory */
   . = ALIGN(4);
   .bss :
