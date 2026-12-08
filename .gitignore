@@ -1,7 +1,8 @@
-# Reference firmware package. The project's own HAL and CMSIS are tracked.
+# Local board references and retired ESP8266 tooling.
 /Drivers/
-/datasheet/SAST Cloud Printer.html
-/datasheet/SAST Cloud Printer_files/
+/datasheet/
+/esp12f_bridge/
+/sast_printer_screen_prj/Tools/esp_serial_bridge/
 
 # Local IDE settings and build directories.
 /.idea/

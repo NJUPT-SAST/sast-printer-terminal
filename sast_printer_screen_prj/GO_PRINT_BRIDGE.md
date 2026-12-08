@@ -34,7 +34,7 @@ UTF-8 截断保留完整字符。STM32 以索引和事务编号关联请求，�
 
 ## STM32 与 ESP32 串口约定 v1
 
-使用 STM32 的软件串口。PB13（TX）接 ESP RX，PB14（RX）接 ESP TX。两端逻辑电平 3.3 V，共地，38400 baud，8N1，关闭流控。STM32 通过 TIM2 比较事件和 EXTI14 处理位时序。PB10/PB11 的 USART3 用于调试，平时为 115200 baud。[ESP 首烧接线](Tools/esp_serial_bridge/README.md)
+使用 STM32 的软件串口。PB13（TX）接 ESP32 GPIO25（RX），PB14（RX）接 ESP32 GPIO26（TX）。两端逻辑电平 3.3 V，共地，38400 baud，8N1，关闭流控。STM32 通过 TIM2 比较事件和 EXTI14 处理位时序。PB10/PB11 的 USART3 用于调试，平时为 115200 baud。[ESP32 首烧接线](../esp32_bridge/README.md)
 
 帧采用 COBS 编码，后缀 `00` 为分隔符。解码结构如下，所有多字节整数使用小端序。
 

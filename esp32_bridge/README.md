@@ -1,6 +1,6 @@
 # ESP32 打印终端网络桥
 
-使用 ESP-IDF 5.5.5，目标为经典 ESP32 和 4 MiB Flash。与旧 ESP-12F 工程共用 v1 帧格式，支持 HELLO、HEALTH 和两台打印机的 PRINTER_GET。队列、续打、取消和报障需要另行扩展串口指令。构建时从相邻的 `esp12f_bridge` 和 `sast_printer_screen_prj` 读取共用源码或头文件。
+使用 ESP-IDF 5.5.5，目标为经典 ESP32 和 4 MiB Flash。串口协议源码位于 `main/protocol.*`，支持 HELLO、HEALTH 和两台打印机的 PRINTER_GET。队列、续打、取消和报障需要另行扩展串口指令。STM32 OTA 镜像格式与相邻的 STM32 工程共用。
 
 ## 配置和首烧
 

@@ -15,9 +15,7 @@ SAST 云打印的触摸屏终端。STM32F429 运行 LVGL 界面，ESP32 通过 W
 | --- | --- |
 | [sast_printer_screen_prj](sast_printer_screen_prj/) | STM32CubeMX 工程、GCC 和 Keil 固件、板级驱动、LVGL 界面 |
 | [esp32_bridge](esp32_bridge/) | ESP-IDF 网络桥、GoPrint 接入和 OTA |
-| [esp12f_bridge](esp12f_bridge/) | 旧 ESP‑12F/PlatformIO 工程，含 ESP32 共用的串口协议 |
-| [sast_printer_screen_prj/Tools](sast_printer_screen_prj/Tools/) | Windows UI 预览、外挂字库、串口透传和 STM32 OTA 工具 |
-| [datasheet](datasheet/) | STM32F429 和 XPT2046 参考手册 |
+| [sast_printer_screen_prj/Tools](sast_printer_screen_prj/Tools/) | Windows UI 预览、外挂字库和 STM32 OTA 工具 |
 
 ## 从源码构建
 
